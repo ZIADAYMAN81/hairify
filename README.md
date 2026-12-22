@@ -6,6 +6,8 @@
 
 Hairify classifies a person's **face shape** from a photo (Heart, Oblong, Oval, Round or Square) with a fine-tuned EfficientNet-B3 and recommends hairstyles from a curated styling knowledge base. It is served as a **FastAPI service with a web page**, runs on **ONNX Runtime in a 941 MB CPU Docker image**, and every number below is reproducible with the commands in this README.
 
+![Accuracy rose from 69.8% to 79.5% on a GPU (79.2% as served) through five steps, and a table of real and predicted face shapes](docs/results.png)
+
 ## Results
 
 Measured on the dataset's **official test set**: 996 face images never used for training, model selection or tuning. Intervals are 95% bootstrap intervals.
@@ -51,6 +53,12 @@ The learning-rate schedule made the largest difference: cosine annealing lowers 
 3. **The reported accuracy was not reproducible.** The dissertation reported 72.8% on the internal 600-image split; re-running the saved model gives 72.3%. The released model scores 81.0% on that split.
 4. **Data checks.** A perceptual-hash scan of all 5,000 images found 8 test images duplicated in the training folder and one image filed under two classes. These 10 were excluded from retraining.
 5. **RetinaFace never ran.** It needs TensorFlow, which was not installed, so every image used the Haar fallback. Training and serving now deliberately use the same Haar detector, and OpenCV is pinned to the training version (4.13.0.92), so production crops match the crops the model learned from.
+
+## The app
+
+![The Hairify page showing a detected face, a probability for each face shape and recommended hairstyles](docs/app.png)
+
+This is NASA's public-domain test photo. The two most likely shapes are close here, so the page says it is a close call and shows styles for both.
 
 ## How it works
 
